@@ -253,7 +253,7 @@ export const usePreferences = create<PreferencesState>((set, get) => ({
     try {
       const response = await fetch(`${BASE_URL}/api/user/sync`, {
         method: "POST",
-        ...requestHeader(token),
+   
         headers: {
           ...requestHeader(token).headers,
           "Content-Type": "application/json",

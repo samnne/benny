@@ -49,7 +49,7 @@ export async function isReceiptImage(imageUri: string): Promise<ReceiptCheck> {
   } catch (error) {
     console.warn("OCR text recognition error, defaulting to valid:", error);
     return {
-      isReceipt: true,
+      isReceipt: false,
       confidence: 1.0,
       signals: {},
     };

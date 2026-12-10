@@ -3,13 +3,12 @@ import {
   AuthCredential,
   GoogleAuthProvider,
   signInWithCredential,
-  User,
 } from "firebase/auth";
 
 import { auth } from "@/config/firebase";
 import { useAuth, usePreferences } from "@/store/zustand";
 import { maybeCompleteAuthSession } from "expo-web-browser";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
 
 maybeCompleteAuthSession();
 export function useGoogleAuth() {
@@ -37,7 +36,6 @@ export function useGoogleAuth() {
             email: user.email || "",
             displayName: user.displayName || "",
           });
-
           return user;
         } catch (error) {
           console.error(error);

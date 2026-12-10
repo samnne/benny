@@ -23,29 +23,24 @@ const Register = () => {
   const apple = useButtonAnimation();
   const email = useButtonAnimation();
   const login = useButtonAnimation();
-  
-  const { request,response, promptAsync } = useGoogleAuth();
+
+  const { request, response, promptAsync } = useGoogleAuth();
 
   async function handleGoogle() {
     try {
       await promptAsync();
-    
-    
     } catch (error) {
       console.log(error);
     }
-
   }
 
-  useEffect(()=>{
-    if (auth.currentUser){
-      console.log("Logged in")
-      return router.replace("/home")
+  useEffect(() => {
+    if (auth.currentUser) {
+      console.log("Logged in");
+      return router.replace("/home");
     }
-  }, [response])
- 
+  }, [response]);
 
-  
   async function handleAppleSignIn() {
     try {
       const credential = await AppleAuthentication.signInAsync({

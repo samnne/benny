@@ -18,7 +18,7 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
         {error.message}
       </Text>
       <Pressable
-        className="rounded-xl bg-blue-600 px-6 py-3 active:bg-blue-700"
+        className="rounded-xl bg-primary px-6 py-3 active:bg-secondary"
         onPress={retry}
       >
         <Text className="text-base font-semibold text-white">Try Again</Text>

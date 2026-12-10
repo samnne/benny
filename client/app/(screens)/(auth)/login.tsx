@@ -1,5 +1,5 @@
 import { useButtonAnimation } from "@/hooks/useButtonAnimation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -34,7 +34,6 @@ const Login = () => {
   const loginBtn = useButtonAnimation();
   const signUpLink = useButtonAnimation();
   const forgotLink = useButtonAnimation();
-
   async function handleLogin() {
     try {
       const { user } = await signInWithEmailAndPassword(auth, email, password);
@@ -51,6 +50,12 @@ const Login = () => {
       console.log(error);
     }
   }
+
+  useEffect(() => {
+    if (auth.currentUser) {
+      return router.replace("/home");
+    }
+  }, [auth.currentUser]);
 
   return (
     <KeyboardAvoidingView
