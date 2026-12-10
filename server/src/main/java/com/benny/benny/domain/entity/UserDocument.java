@@ -75,6 +75,13 @@ public class UserDocument {
     this.expoPushToken = expoPushToken;
   }
 
+  // Legacy Firestore field name support ("pushToken" -> "expoPushToken")
+  public void setPushToken(String pushToken) {
+    if (this.expoPushToken == null || this.expoPushToken.isBlank()) {
+      this.expoPushToken = pushToken;
+    }
+  }
+
   public Map<String, Object> getPreferences() {
     return preferences;
   }

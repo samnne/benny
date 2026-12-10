@@ -1,6 +1,6 @@
-name: benny
+name: samuelnnechefu
 services:
-  backend:
+  benny:
     build: .
     ports:
       - "8000:8080"
